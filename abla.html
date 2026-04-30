@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ablam ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:       #e8a0b4;
+    --pink-light: #f5d0dc;
+    --pink-deep:  #c4607a;
+    --cream:      #fdf6f0;
+    --dark:       #1a0a0f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── Background ── */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: url('abla_bg.jpg') center center / cover no-repeat;
+    filter: brightness(0.28) saturate(1.2);
+  }
+
+  /* Pink gradient overlay */
+  .overlay {
+    position: fixed; inset: 0; z-index: 1;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(196,96,122,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 30%, rgba(232,160,180,0.15) 0%, transparent 50%),
+      linear-gradient(to bottom, rgba(26,10,15,0.5) 0%, transparent 30%, transparent 70%, rgba(26,10,15,0.7) 100%);
+  }
+
+  /* ── Petals ── */
+  .petals-layer {
+    position: fixed; inset: 0; z-index: 2;
+    pointer-events: none; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -30px;
+    width: 10px; height: 14px;
+    border-radius: 50% 0 50% 0;
+    background: linear-gradient(135deg, rgba(232,160,180,0.7), rgba(196,96,122,0.4));
+    animation: petalFall linear infinite;
+    filter: blur(0.5px);
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ── Scrolling words canvas ── */
+  .scroll-canvas {
+    position: fixed; inset: 0; z-index: 3;
+    overflow: hidden;
+  }
+  .scroll-track {
+    position: absolute; top: 0; left: 0; width: 100%;
+    animation: scrollWords linear infinite;
+  }
+  @keyframes scrollWords {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  .word-item {
+    position: absolute;
+    text-align: center;
+    pointer-events: none;
+  }
+  .word-item .w-label {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--pink-light);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .word-item .w-text {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    color: rgba(245,208,220,0.65);
+    line-height: 1.3;
+  }
+  .word-item .w-heart {
+    color: rgba(196,96,122,0.6);
+  }
+
+  /* ── Vignette ── */
+  .vignette {
+    position: fixed; inset: 0; z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(to bottom,
+      var(--dark) 0%,
+      transparent 16%,
+      transparent 78%,
+      var(--dark) 100%
+    );
+  }
+
+  /* ── Center title ── */
+  .center-title {
+    position: fixed;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+  }
+  .center-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(3.5rem, 11vw, 6.5rem);
+    color: #fff;
+    text-shadow:
+      0 0 80px rgba(232,160,180,0.35),
+      0 0 20px rgba(196,96,122,0.2),
+      0 2px 30px rgba(0,0,0,0.8);
+    letter-spacing: 3px;
+    animation: titleFade 2s ease both;
+  }
+  .center-title .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    margin: 12px auto;
+    animation: titleFade 2.4s ease both;
+  }
+  .center-title .sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(0.85rem, 2.5vw, 1.15rem);
+    color: rgba(232,160,180,0.55);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: titleFade 2.8s ease both;
+  }
+
+  @keyframes titleFade {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Music player ── */
+  .player-wrap {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px 30px;
+  }
+
+  .player {
+    background: rgba(20, 8, 12, 0.85);
+    border: 1px solid rgba(232,160,180,0.18);
+    border-radius: 20px;
+    padding: 16px 22px;
+    width: min(400px, 92vw);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(196,96,122,0.06);
+  }
+
+  .player-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 13px;
+  }
+  .album-art {
+    width: 50px; height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: saturate(0.7) brightness(0.85);
+    border: 1px solid rgba(232,160,180,0.2);
+  }
+  .track-name {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.3px;
+  }
+  .track-sub {
+    color: rgba(232,160,180,0.45);
+    font-size: 0.7rem;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    height: 3px;
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--pink));
+    width: 0%;
+    transition: width 0.4s linear;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -5px; top: -4px;
+    width: 11px; height: 11px;
+    background: var(--pink-light);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(232,160,180,0.6);
+  }
+
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(232,160,180,0.3);
+    font-size: 0.68rem;
+    margin-bottom: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+  .ctrl-btn {
+    background: none; border: none;
+    color: rgba(232,160,180,0.45);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.15s;
+  }
+  .ctrl-btn:hover { color: var(--pink-light); transform: scale(1.15); }
+  .ctrl-btn.play-btn {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 20px rgba(196,96,122,0.4);
+  }
+  .ctrl-btn.play-btn:hover { transform: scale(1.1); box-shadow: 0 6px 26px rgba(196,96,122,0.55); }
+
+  .player-footer {
+    text-align: center;
+    margin-top: 10px;
+    color: rgba(232,160,180,0.22);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+<div class="petals-layer" id="petalsLayer"></div>
+
+<div class="scroll-canvas">
+  <div class="scroll-track" id="scrollTrack"></div>
+</div>
+
+<div class="vignette"></div>
+
+<div class="center-title">
+  <h1>Ablam ♡</h1>
+  <div class="divider"></div>
+  <p class="sub">nadir bulunur böylesi</p>
+</div>
+
+<div class="player-wrap">
+  <div class="player">
+    <div class="player-top">
+      <img class="album-art" src="abla_bg.jpg" alt="cover">
+      <div>
+        <div class="track-name">Be a Flower</div>
+        <div class="track-sub">♪ Ryokuoushoku Shakai</div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="time-row">
+      <span id="currentTime">00:00</span>
+      <span id="totalTime">--:--</span>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="seekBack()">&#9664;&#9664;</button>
+      <button class="ctrl-btn play-btn" id="playBtn" onclick="togglePlay()">&#9654;</button>
+      <button class="ctrl-btn" onclick="seekForward()">&#9654;&#9654;</button>
+    </div>
+    <div class="player-footer">♡ ablam için ♡</div>
+  </div>
+</div>
+
+<audio id="audioPlayer" src="abla_music.mp3"></audio>
+
+<script>
+// ── Phrases ──────────────────────────────────────────────────
+const phrases = [
+  "çok değerli birisin",
+  "nadir bulunur böylesi",
+  "kalbin çok güzel",
+  "iyi ki varsın bu dünyada",
+  "ruhu temiz biri",
+  "her şeyi hak ediyorsun",
+  "varlığın huzur veriyor",
+  "seni tanımak ayrıcalık",
+  "çok özel birisin",
+  "dünya sana dar",
+  "böyle insanlar az",
+  "kıymetini bil kendinin",
+  "güzel kalpli birisin",
+  "iyi ki varsın",
+  "çok şanslı birisin",
+  "gülüşün bile huzur veriyor",
+  "içi dışı bir insan",
+  "seninle tanışmak kaderdi",
+  "her zaman özel birisin",
+  "güzelliğin içinden geliyor",
+  "kalbin pırıl pırıl",
+  "her şeyi hak ediyorsun",
+  "böyle biri nadir",
+  "çok iyisin",
+  "saf ve temiz biri",
+  "dünyayı güzelleştiriyorsun",
+  "çok güçlü birisin",
+  "kimse senin gibisi olamaz",
+  "çok merhametli birisin",
+  "varlığın bile yeterli",
+  "mutluluğu hak ediyorsun",
+  "etrafına ışık saçıyorsun",
+  "çok anlayışlı birisin",
+  "kalbinde sevgi taşıyorsun",
+  "çok sabırlı birisin",
+  "güzel ruhlusun",
+  "hep iyi şeyler diliyorum sana",
+  "her zaman güçlü kal",
+  "kendine iyi bak",
+  "çok özel bir insan",
+];
+
+const sizes = [
+  { label: '0.75rem', text: '0.65rem' },
+  { label: '0.92rem', text: '0.78rem' },
+  { label: '1.08rem', text: '0.92rem' },
+  { label: '1.25rem', text: '1.05rem' },
+  { label: '1.4rem',  text: '1.18rem' },
+];
+
+// Build scattered words
+const track = document.getElementById('scrollTrack');
+const ROWS = 70;
+const ROW_HEIGHT = 72;
+const BLOCK_H = ROWS * ROW_HEIGHT;
+
+let seed = 99;
+function rand() {
+  seed = (seed * 1664525 + 1013904223) & 0xffffffff;
+  return (seed >>> 0) / 0xffffffff;
+}
+
+const cols = 5;
+const colW = 100 / cols;
+
+function buildItems(yOffset) {
+  for (let i = 0; i < ROWS; i++) {
+    const phrase = phrases[Math.floor(rand() * phrases.length)];
+    const size = sizes[Math.floor(rand() * sizes.length)];
+    const col = i % cols;
+    const xPct = col * colW + rand() * (colW - 14) + 2;
+
+    const el = document.createElement('div');
+    el.className = 'word-item';
+    el.style.left = Math.min(xPct, 84) + '%';
+    el.style.top = (yOffset + i * ROW_HEIGHT + (rand() - 0.5) * 30) + 'px';
+    el.style.opacity = 0.4 + rand() * 0.6;
+    el.style.transform = `rotate(${(rand()-0.5)*4}deg)`;
+
+    el.innerHTML = `
+      <span class="w-text" style="font-size:${size.text}">${phrase} <span class="w-heart">♡</span></span>
+    `;
+    track.appendChild(el);
+  }
+}
+
+buildItems(0);
+buildItems(BLOCK_H);
+track.style.height = (BLOCK_H * 2) + 'px';
+track.style.animationDuration = (BLOCK_H / 36) + 's';
+
+// ── Petals ───────────────────────────────────────────────────
+const petalsLayer = document.getElementById('petalsLayer');
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = (rand() * 100) + 'vw';
+  p.style.width = (7 + rand() * 8) + 'px';
+  p.style.height = (10 + rand() * 10) + 'px';
+  p.style.opacity = 0.3 + rand() * 0.5;
+  p.style.animationDuration = (8 + rand() * 10) + 's';
+  p.style.animationDelay = (rand() * 6) + 's';
+  p.style.borderRadius = rand() > 0.5 ? '50% 0 50% 0' : '0 50% 0 50%';
+  petalsLayer.appendChild(p);
+  setTimeout(() => p.remove(), 18000);
+}
+for (let i = 0; i < 18; i++) spawnPetal();
+setInterval(spawnPetal, 700);
+
+// ── Audio ─────────────────────────────────────────────────────
+const audio = document.getElementById('audioPlayer');
+const playBtn = document.getElementById('playBtn');
+const progressFill = document.getElementById('progressFill');
+const currentTimeEl = document.getElementById('currentTime');
+const totalTimeEl = document.getElementById('totalTime');
+
+audio.addEventListener('loadedmetadata', () => {
+  totalTimeEl.textContent = fmt(audio.duration);
+});
+
+window.addEventListener('load', () => {
+  audio.play().then(() => { playBtn.innerHTML = '&#9646;&#9646;'; }).catch(() => {});
+  document.addEventListener('click', () => {
+    if (audio.paused) audio.play().then(() => { playBtn.innerHTML = '&#9646;&#9646;'; });
+  }, { once: true });
+});
+
+function togglePlay() {
+  if (audio.paused) { audio.play(); playBtn.innerHTML = '&#9646;&#9646;'; }
+  else              { audio.pause(); playBtn.innerHTML = '&#9654;'; }
+}
+function seekBack()    { audio.currentTime = Math.max(0, audio.currentTime - 10); }
+function seekForward() { audio.currentTime = Math.min(audio.duration || 999, audio.currentTime + 10); }
+
+audio.addEventListener('timeupdate', () => {
+  const t = audio.currentTime;
+  const d = audio.duration || 1;
+  progressFill.style.width = (t / d * 100) + '%';
+  currentTimeEl.textContent = fmt(t);
+  if (audio.duration) totalTimeEl.textContent = fmt(audio.duration);
+});
+
+function fmt(s) {
+  return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+}
+
+document.getElementById('progressBar').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - r.left) / r.width) * (audio.duration || 0);
+});
+</script>
+</body>
+</html>
